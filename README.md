@@ -134,185 +134,48 @@ Ein grober Ablauf:
 
 ---
 
-## 5. In welcher Reihenfolge programmieren wir?
+## 5. Vorgehensweise
 
-Bitte nicht alle gleichzeitig wahllos losprogrammieren. Die Reihenfolge ist wichtig, weil manche Klassen andere Klassen benötigen.
+Arbeitet am besten in dieser Reihenfolge:
 
-### Schritt 1 – Gemeinsame Regeln absprechen
+1. **Absprechen:** Einigt euch auf gemeinsame Methodennamen und darauf, wie Zeilen, Spalten und Schuss-Ergebnisse dargestellt werden.
+2. **Spielfeld bauen:** `Cell`, `Ship` und `Board` implementieren und testen.
+3. **Spielregeln bauen:** `Player`, `ComputerPlayer` und `Game` implementieren.
+4. **Oberfläche bauen:** `MainMenu`, `GameView` und Controller mit der Spiellogik verbinden.
+5. **Gemeinsam testen:** Beide Spielmodi ausprobieren und Fehler beheben.
 
-Bevor ihr Methoden programmiert, einigt euch auf:
-- Wie werden Zeilen und Spalten angegeben? Vorschlag: beide beginnen intern bei **0** und gehen bis **9**.
-- Wie werden Schiffslängen festgelegt?
-- Welche Schiffe gibt es und wie viele davon?
-- Wie wird ein Schuss-Ergebnis zurückgegeben? Zum Beispiel als eigener Enum mit `HIT`, `MISS` und `ALREADY_SHOT`.
-- Wie werden ungültige Aktionen behandelt? Vorschlag: eine klare Rückmeldung statt eines Programmabsturzes.
+**Wichtig:** Die Spiellogik soll unabhängig von JavaFX funktionieren. Die Oberfläche zeigt Ergebnisse nur an und entscheidet nicht selbst über Treffer oder Siege.
 
-Schreibt die vereinbarten Methodennamen und Parameter kurz auf und teilt sie im Team. So kann eine Person eine Klasse verwenden, obwohl die andere sie noch implementiert.
+## 6. Logger
 
-### Schritt 2 – Grundlegende Datenklassen
+Für Protokollmeldungen gibt es die Klasse `AppLogger`. Wir verwenden Java's eingebautes `java.util.logging`; eine zusätzliche Bibliothek ist nicht nötig.
 
-Zuerst `Cell`, `Ship` und `Board` implementieren.
+Beispiel für die Verwendung:
 
-Empfohlene Reihenfolge:
-1. `Cell`: Zustand eines einzelnen Feldes.
-2. `Ship`: Länge und Trefferverwaltung.
-3. `Board`: 10×10 Felder, Schiffe platzieren und Schüsse verarbeiten.
+```java
+AppLogger.getLogger().info("Game started");
+AppLogger.getLogger().warning("Invalid ship placement");
+```
 
-Diese Klassen sollen zunächst ohne JavaFX funktionieren. Dann kann man sie leichter testen.
+Der Logger soll wichtige Ereignisse und Fehler festhalten, aber keine Spielregeln enthalten. Die zuständige Person stimmt mit dem Team ab, welche Ereignisse protokolliert werden.
 
-### Schritt 3 – Spieler und Spielregeln
+## 7. Tests und GitHub
 
-Danach:
-1. `Player` erhält ein eigenes `Board`.
-2. `ComputerPlayer` bekommt eine Methode, die ein noch nicht beschossenes Feld auswählt.
-3. `Game` verwaltet die Spieler, den aktuellen Zug, Schüsse und das Spielende.
-
-Wenn diese Teile funktionieren, sollte eine Partie theoretisch bereits über Tests oder vorübergehende Konsolenausgaben spielbar sein.
-
-### Schritt 4 – Oberfläche
-
-Erst jetzt die JavaFX-Oberfläche fertigstellen:
-1. `Main` öffnet das Fenster.
-2. `MainMenu` zeigt die Spielmodus-Auswahl.
-3. `MenuController` startet den Modus.
-4. `GameView` zeigt die Spielfelder und Buttons.
-5. `GameController` verbindet Klicks mit den Methoden aus `Game`.
-
-Die Oberfläche soll nicht selbst prüfen, ob ein Schiff versenkt ist. Das ist Aufgabe der Spiellogik.
-
-### Schritt 5 – Zusammenführen und testen
-
-- Alle Teile zusammenführen.
-- Beide Spielmodi ausprobieren.
-- Fehler beheben.
-- Tests ergänzen.
-- README und Kommentare aktuell halten.
-
----
-
-## 6. Was soll jede Person beachten?
-
-Wenn ihr eine Klasse implementiert:
-
-1. Öffnet die passende Datei im Ordner `src/main/java/at/battleship`.
-2. Lasst die erste Zeile `package at.battleship;` stehen.
-3. Ergänzt Attribute und Methoden innerhalb der vorhandenen Klasse.
-4. Verwendet verständliche Namen, z. B. `placeShip`, `receiveShot` oder `isSunk`.
-5. Macht Attribute nach Möglichkeit `private`.
-6. Dokumentiert öffentliche Klassen und wichtige öffentliche Methoden mit JavaDoc.
-7. Schreibt Tests für wichtige Regeln.
-8. Commitet eure Änderungen auf eurem eigenen Branch.
-
-**Wichtig:** Nicht einfach die komplette Datei einer anderen Person überschreiben. Vor allem bei gemeinsam verwendeten Klassen zuerst absprechen, wer welche Methoden erstellt.
-
-### Was ist ein Branch?
-
-Ein Branch ist eine eigene Arbeitslinie im Git-Repository. So kann jede Person Änderungen vorbereiten, ohne direkt den gemeinsamen Hauptstand zu verändern.
+- Tests kommen in `src/test/java`. JUnit 5 ist bereits eingerichtet.
+- Testet mindestens: gültige/ungültige Schiffsplatzierung, Treffer, Wasser, doppelte Schüsse und Siegbedingung.
+- Arbeitet für größere Aufgaben auf eigenen Branches und nicht direkt auf `main`.
+- Erstellt nach euren Änderungen einen Pull Request, damit der Code geprüft und zusammengeführt werden kann.
+- Sprecht Änderungen an gemeinsam verwendeten Klassen vorher ab.
 
 Beispiel:
 
 ```bash
 git switch -c feature/board
-```
-
-Änderungen speichern:
-
-```bash
 git add .
-git commit -m "Implement basic board structure"
+git commit -m "Implement board"
 git push -u origin feature/board
 ```
 
-Danach auf GitHub einen **Pull Request** erstellen. Teammitglied oder Projektverantwortliche prüfen die Änderungen und führen sie in `main` zusammen.
+## 8. Aktueller Stand
 
-Wenn ihr GitHub Desktop verwendet, könnt ihr Branch, Commit und Push auch über die grafische Oberfläche ausführen.
-
----
-
-## 7. Logger – wozu und wie?
-
-Ein Logger protokolliert wichtige Ereignisse. Das hilft beim Finden von Fehlern und macht nachvollziehbar, was während des Spiels passiert.
-
-Beispiele:
-- Das Spiel wurde gestartet.
-- Ein Spieler hat einen Schuss abgegeben.
-- Ein Schiff wurde getroffen oder versenkt.
-- Eine Schiffsplatzierung war ungültig.
-- Ein unerwarteter Fehler ist aufgetreten.
-
-Wir verwenden dafür am besten Java's eingebautes Paket **`java.util.logging`**. Dafür muss keine zusätzliche Bibliothek installiert werden.
-
-Die Klasse `AppLogger` soll eine zentrale Stelle dafür sein. Andere Klassen können sie verwenden, statt überall unterschiedliche Logger einzurichten.
-
-Beispiel für die spätere Verwendung mit dem Java-Standardlogger:
-
-```java
-private static final java.util.logging.Logger LOGGER =
-        java.util.logging.Logger.getLogger(Game.class.getName());
-
-LOGGER.info("A game has started.");
-LOGGER.warning("Invalid ship placement.");
-```
-
-**Bitte beachten:**
-- Keine Passwörter oder privaten Daten protokollieren.
-- Nicht jeden normalen Mausklick protokollieren – nur hilfreiche Ereignisse.
-- Logger-Meldungen ersetzen keine Fehlermeldungen für Spieler.
-- Die Logger-Klasse soll keine Spielregeln enthalten.
-
-Die Person, die den Logger übernimmt, sollte zuerst mit dem Team abstimmen, welche Meldungen sinnvoll sind und wie die anderen Klassen den Logger aufrufen.
-
----
-
-## 8. Tests – was muss geprüft werden?
-
-Mindestens diese Fälle sollen getestet werden:
-
-| Bereich | Test |
-|---|---|
-| Schiff platzieren | Gültige horizontale Platzierung funktioniert. |
-| Schiff platzieren | Gültige vertikale Platzierung funktioniert. |
-| Schiff platzieren | Schiff darf nicht über den Spielfeldrand ragen. |
-| Schiff platzieren | Zwei Schiffe dürfen sich nicht überlappen. |
-| Schießen | Ein Feld mit Schiff wird als Treffer erkannt. |
-| Schießen | Ein leeres Feld wird als Wasser erkannt. |
-| Schießen | Ein bereits beschossenes Feld darf nicht erneut gewertet werden. |
-| Schiff | Ein Schiff gilt erst nach allen nötigen Treffern als versenkt. |
-| Spiel | Das Spiel erkennt den Gewinner. |
-| Computer | Der Computer schießt nicht zweimal auf dasselbe Feld. |
-
-Tests gehören in `src/test/java`. Wir verwenden JUnit 5; die Bibliothek ist bereits in `pom.xml` eingetragen.
-
----
-
-## 9. Regeln für unser Repository
-
-- **Nicht direkt auf `main` arbeiten**, wenn ihr an größeren Funktionen arbeitet.
-- Für Aufgaben eigene Branches verwenden.
-- Kleine, verständliche Commits machen.
-- Vor dem Programmieren Schnittstellen absprechen.
-- Vor dem Zusammenführen den Code lesen und testen.
-- Keine fertigen Änderungen anderer Personen ohne Absprache überschreiben.
-- Jede Person muss erklären können, was ihr eigener Code macht.
-- Keine Bibliotheken hinzufügen, ohne es im Team abzusprechen.
-
----
-
-## 10. Aktueller Stand
-
-**Bereits vorhanden:**
-- Maven-Projekt mit Java 21.
-- JavaFX-Abhängigkeit.
-- JUnit 5 für Tests.
-- JavaFX-Einstiegspunkt `Main`.
-- Leere Grundklassen für Spiellogik und Oberfläche.
-
-**Noch zu implementieren:**
-- Spiellogik und Datenverwaltung.
-- Schiffsplatzierung und Schussregeln.
-- Mensch-gegen-Mensch- und Mensch-gegen-Computer-Modus.
-- Startmenü und vollständige Spieloberfläche.
-- Logger.
-- Tests und abschließende Dokumentation.
-
-Wenn ihr euch nicht sicher seid, wo eine Funktion hingehört, schaut zuerst in Abschnitt 4. Wenn es danach noch unklar ist, besprecht es im Team, bevor ihr eine neue Klasse oder doppelte Funktion erstellt.
+Das Maven-Grundgerüst, JavaFX, JUnit und die leeren Klassen sind vorhanden. Die Spiellogik, Oberfläche, Tests und Logger-Funktionen müssen noch implementiert werden.
