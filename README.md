@@ -49,45 +49,10 @@ mvn clean javafx:run
 
 **Hinweis:** Das Fenster ist noch nicht fertig implementiert. Dass momentan noch kein richtiges Spiel erscheint, ist beabsichtigt.
 
-### Tests starten
-
-```bash
-mvn test
-```
 
 ---
 
 ## 3. Wo liegt was?
-
-Die wichtigsten Dateien liegen hier:
-
-```text
-battleship-javafx/
-├── pom.xml
-├── README.md
-├── .gitignore
-└── src/
-    ├── main/
-    │   └── java/
-    │       └── at/
-    │           └── battleship/
-    │               ├── Main.java
-    │               ├── Game.java
-    │               ├── Player.java
-    │               ├── ComputerPlayer.java
-    │               ├── Board.java
-    │               ├── Ship.java
-    │               ├── Cell.java
-    │               ├── GameController.java
-    │               ├── MenuController.java
-    │               ├── MainMenu.java
-    │               ├── GameView.java
-    │               └── AppLogger.java
-    └── test/
-        └── java/
-            └── at/
-                └── battleship/
-```
 
 - `src/main/java`: Hier kommt der normale Programmcode hinein.
 - `src/test/java`: Hier kommen automatisierte Tests hinein.
